@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-crimson text-ivory;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    font-variation-settings: "wdth" 100;
+  }
+
+  /* Focus visible cohérent sur tout le site */
+  :focus-visible {
+    outline: 2px solid theme('colors.crimson.DEFAULT');
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input,
+  select,
+  textarea {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+
+  .brand-edge {
+    border-image: linear-gradient(to right, theme('colors.crimson.deep'), theme('colors.crimson.DEFAULT'), theme('colors.amber.DEFAULT')) 1;
+  }
+
+  .editorial-heading {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .hero-surface {
+    background: url("/alpes.svg") center bottom / 100% 260px no-repeat,
+      radial-gradient(ellipse at 65% 80%, #fff0dc, transparent 55%),
+      linear-gradient(130deg, #f6f9ff, #edf2ff);
+  }
+
+  .hero-copy {
+    padding: 1.35rem 0 12rem;
+  }
+
+  .hero-label {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-crimson;
+  }
+
+  .hero-label::before {
+    content: "";
+    @apply mx-1 h-2 w-2 rounded-full bg-[#e76a2f] ring-4 ring-orange-100;
+  }
+
+  .hero-title {
+    @apply mt-5 text-balance font-bold text-crimson;
+    font-size: clamp(2.4rem, 4.25vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 1023px) {
+    .hero-surface {
+      background: linear-gradient(#f5f8ff, #fff4e9 50%, #eef2ff);
+    }
+
+    .hero-copy {
+      padding: 0 0 clamp(145px, 29vw, 220px);
+      position: relative;
+    }
+
+    .hero-copy::after {
+      content: "";
+      position: absolute;
+      inset: auto calc(50% - 50vw) -1rem;
+      height: clamp(150px, 32vw, 228px);
+      background: url("/alpes.svg") 24% bottom / 150% 100% no-repeat;
+    }
+
+    .hero-surface > div {
+      max-width: 680px;
+    }
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-crimson-light;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-crimson text-ivory hover:bg-crimson-deep hover:shadow-lift active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply btn bg-amber text-crimson-deep hover:brightness-105 hover:shadow-lift active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-white/70 text-ink hover:border-crimson hover:text-crimson;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-white shadow-soft;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-semibold text-ink/70;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-crimson;
+  }
+
+  .grid-paper {
+    background-image: radial-gradient(ellipse at top right, rgb(141 163 234 / 18%), transparent 60%);
+  }
+}
+
+/* Slider de simulation */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: theme('colors.line');
+  outline-offset: 6px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 26px;
+  width: 26px;
+  border-radius: 999px;
+  background: theme('colors.crimson.DEFAULT');
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 43, 60, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 999px;
+  background: theme('colors.crimson.DEFAULT');
+  border: 4px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(16, 43, 60, 0.25);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-entrance {
+    animation: page-entrance 560ms ease-out both;
+  }
+
+  .estimate-light {
+    background-image: linear-gradient(105deg, transparent 30%, rgb(141 163 234 / 10%), transparent 65%);
+    background-size: 240% 100%;
+    background-repeat: no-repeat;
+    animation: estimate-light 2.4s ease-out 500ms both;
+  }
+}
+
+@keyframes page-entrance {
+  from { opacity: 0.75; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes estimate-light {
+  from { background-position: 110% 0; }
+  to { background-position: -95% 0; }
+}
+
+.editorial-heading {
+  font-weight: 700;
+}
+
+.calculator {
+  box-shadow: 0 18px 64px -16px #1a285d38;
+  border-color: #ffffff;
+}
+
+.calculator output {
+  color: #2b306d;
+  background: #f1f4ff;
+  padding: .27rem .75rem;
+  border-radius: .6rem;
+}
+
+.calculator .btn-accent {
+  min-height: 50px;
+}
+
+.solution-link {
+  background: #eff2ff;
+}
+#solutions .grid > :nth-child(2) .solution-link {
+  background: #fff1e7;
+}
+#solutions .grid > :nth-child(3) .solution-link {
+  background: #eaf5f7;
+}
+
+@media (max-width: 639px) {
+  .hero-copy .btn-primary,
+  .hero-copy .btn-ghost {
+    flex: 1 1 auto;
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+
+  .calculator > :first-child {
+    padding-inline: 1.25rem;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  .calculator > :first-child > div {
+    flex: 1 1 135px;
+  }
+}
