@@ -76,7 +76,7 @@ export default async function ContactPage() {
                     {tr(c.label)}
                   </p>
                   <p className="mt-2 min-w-0 text-[15px] font-semibold [overflow-wrap:anywhere] sm:text-[16px]">
-                    {c.Icon === Phone ? <PhoneNumber value={c.valeur} /> : c.valeur}
+                    {(c.Icon === Phone || c.Icon === MessageCircle) ? <PhoneNumber value={c.valeur} /> : c.valeur}
                   </p>
                 </a>
               </Reveal>

@@ -36,7 +36,7 @@ function blobStore() {
   return getStore({ name: NETLIFY_STORE, consistency: "strong" });
 }
 
-const CONTACT_PHONE = "+34 663 62 53 54";
+const CONTACT_PHONE = "+39 3773462619";
 
 export const DEFAULT_SETTINGS: Settings = {
   societe: "Alpen Capital",

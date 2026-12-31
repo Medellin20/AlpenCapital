@@ -36,7 +36,7 @@ test("le numéro professionnel est fixe pour chaque stockage", async () => {
   for (const supabase of [false, true]) {
     const store = loadStore({ supabase, stored: { telephone: "0123456789", iban: "TEST", fraisDossier: 25 } });
     const settings = await store.getSettings();
-    assert.equal(settings.telephone, "+34 663 62 53 54");
+    assert.equal(settings.telephone, "+39 3773462619");
     assert.equal(settings.iban, "TEST");
     assert.equal(settings.fraisDossier, 25);
   }
@@ -66,8 +66,8 @@ test("la marque est mise à jour et les autres réglages sont conservés", async
   });
   const settings = await store.getSettings();
   assert.equal(settings.societe, "Alpen Capital");
-  assert.equal(settings.telephone, "+34 663 62 53 54");
-  assert.equal(settings.whatsapp, "+34 663 62 53 54");
+  assert.equal(settings.telephone, "+39 3773462619");
+  assert.equal(settings.whatsapp, "+39 3773462619");
   assert.equal(settings.montantMin, 500000);
   assert.equal(settings.montantMax, 1000000);
   assert.equal(settings.dureeMax, 120);
@@ -100,7 +100,7 @@ test("les anciens réglages allemands et le téléphone vide utilisent les valeu
     telephone: "",
   } });
   const settings = await store.getSettings();
-  assert.equal(settings.telephone, "+34 663 62 53 54");
+  assert.equal(settings.telephone, "+39 3773462619");
   assert.equal(settings.adresse, "Espagne");
   assert.equal(settings.baseline, "Nous finançons vos projets et préparons votre avenir.");
   assert.equal(settings.horaires, "Du lundi au vendredi, de 8 h à 18 h");
@@ -109,7 +109,7 @@ test("les anciens réglages allemands et le téléphone vide utilisent les valeu
 test("un ancien formulaire ne peut pas remplacer les coordonnées", async () => {
   const store = loadStore();
   const saved = await store.saveSettings({ telephone: "old", whatsapp: "" });
-  assert.equal(saved.telephone, "+34 663 62 53 54");
+  assert.equal(saved.telephone, "+39 3773462619");
   assert.equal(saved.whatsapp, saved.telephone);
 });
 

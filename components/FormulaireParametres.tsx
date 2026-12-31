@@ -5,7 +5,8 @@ import { formatDate } from "@/lib/content";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, CircleAlert, Save } from "lucide-react";
+import { contactPhones } from "@/lib/contact";
+import { Check, CircleAlert, Phone, Save } from "lucide-react";
 import type { Settings } from "@/lib/types";
 import { enregistrerParametres } from "@/lib/settings-client";
 
@@ -61,7 +62,13 @@ export default function FormulaireParametres({
           titre="Coordonnées"
           description="Ces données apparaissent dans l'en-tête, le pied de page et la page de contact."
         >
-          <p className="text-sm text-ink">Téléphone et WhatsApp · {form.telephone}</p>
+          <p className="flex flex-wrap items-center gap-2 text-sm text-ink">
+            Téléphone et WhatsApp
+            <a href={contactPhones(form.telephone)[0].href} className="inline-flex items-center gap-2 whitespace-nowrap text-crimson hover:underline">
+              <Phone size={16} aria-hidden="true" />
+              {form.telephone}
+            </a>
+          </p>
           <Champ label="Courriel" type="email" value={form.email} onChange={set("email")} />
           <Champ label="Heures d'ouverture" value={form.horaires} onChange={set("horaires")} />
           <Champ
