@@ -15,7 +15,7 @@ export async function notifyLoan(d: Demande) {
     style: "currency", currency: "EUR",
   }).format(d.montant);
   const date = new Intl.DateTimeFormat("fr-FR", {
-    dateStyle: "long", timeStyle: "medium", timeZone: "Europe/Madrid",
+    dateStyle: "long", timeStyle: "medium", timeZone: "Europe/Berlin",
   }).format(new Date(d.createdAt));
   // L’origine doit provenir de la configuration et non de l’en-tête Host.
   const origin = process.env.SITE_URL || process.env.URL;
@@ -26,7 +26,7 @@ export async function notifyLoan(d: Demande) {
 Une nouvelle demande de prêt attend votre examen.
 
 Référence : ${d.id}
-Date de réception : ${date} (heure de Madrid)
+Date de réception : ${date} (heure de Berlin)
 Montant demandé : ${amount}
 Durée : ${d.duree} mois
 

@@ -94,7 +94,7 @@ export function Hero({ settings }: { settings: PublicSettings }) {
             {[
               { k: "72 h", v: tr("pour lancer le virement") },
               { k: "3", v: tr("documents à fournir") },
-              { k: tr("En ligne"), v: tr("Demande en Espagne") },
+              { k: tr("En ligne"), v: tr("Demande en Allemagne") },
             ].map((s, i) => {
               const Icon = [Clock3, Files, Globe2][i];
               return (

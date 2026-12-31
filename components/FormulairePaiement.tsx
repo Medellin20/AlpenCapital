@@ -52,8 +52,8 @@ export default function FormulairePaiement({ initiales }: { initiales: Settings 
         </fieldset>
         <Field label="Frais de gestion (EUR)" type="number" min="0" step="0.01" value={frais} onChange={setFrais} />
         <Field label="Titulaire du compte" value={titulaire} onChange={setTitulaire} />
-        <Field label="IBAN" value={iban} onChange={setIban} placeholder="Ex. ES…" autoComplete="off" />
-        <Field label="BIC / SWIFT" value={bic} onChange={setBic} placeholder="Ex. ABCDESMM" autoComplete="off" />
+        <Field label="IBAN" value={iban} onChange={setIban} placeholder="Ex. DE…" autoComplete="off" />
+        <Field label="BIC / SWIFT" value={bic} onChange={setBic} placeholder="Ex. ABCDDEFF" autoComplete="off" />
         <div>
           <label className="field-label" htmlFor="rib-admin">Autres coordonnées bancaires (facultatif)</label>
           <textarea id="rib-admin" rows={3} value={rib} onChange={(e) => setRib(e.target.value)} className="field resize-y" placeholder="IBAN et coordonnées bancaires" />

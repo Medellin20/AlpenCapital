@@ -19,7 +19,7 @@ export function formatZins(value: number) {
 
 export function formatDate(iso: string) {
   return new Date(iso).toLocaleString("fr-FR", {
-    timeZone: "Europe/Madrid",
+    timeZone: "Europe/Berlin",
     day: "2-digit",
     month: "short",
     year: "numeric",

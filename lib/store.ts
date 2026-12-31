@@ -44,7 +44,7 @@ export const DEFAULT_SETTINGS: Settings = {
   email: "",
   telephone: CONTACT_PHONE,
   whatsapp: CONTACT_PHONE,
-  adresse: "Espagne",
+  adresse: "Allemagne",
   horaires: "Du lundi au vendredi, de 8 h à 18 h",
   facebook: "",
   linkedin: "",
@@ -228,7 +228,7 @@ function normalizeSettings(stored: unknown): Settings {
   if (!settings.baseline.trim() || ["Financiamos tus proyectos, impulsamos tu futuro.", "Intermediación de crédito en línea", "Online-Kreditvermittlung", "Courtier en crédit en ligne"].includes(settings.baseline)) {
     settings.baseline = DEFAULT_SETTINGS.baseline;
   }
-  if (settings.adresse === "España" || settings.adresse === "Deutschland" || settings.adresse === "District de Sükhbaatar, Oulan-Bator, Mongolie") settings.adresse = DEFAULT_SETTINGS.adresse;
+  if (/^(Espagne|España|Spain|Spanien|Deutschland)$/i.test(settings.adresse.trim()) || settings.adresse === "District de Sükhbaatar, Oulan-Bator, Mongolie") settings.adresse = DEFAULT_SETTINGS.adresse;
   if (settings.horaires === "De lunes a viernes, de 8:00 a 18:00" || settings.horaires === "Montag bis Freitag, 8–18 Uhr" || settings.horaires === "Lundi au vendredi, 8h – 18h") settings.horaires = DEFAULT_SETTINGS.horaires;
   if (settings.email === "contact@finora.mn") settings.email = "";
   settings.telephone = CONTACT_PHONE;

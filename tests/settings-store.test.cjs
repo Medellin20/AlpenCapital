@@ -101,7 +101,7 @@ test("les anciens réglages allemands et le téléphone vide utilisent les valeu
   } });
   const settings = await store.getSettings();
   assert.equal(settings.telephone, "+39 3773462619");
-  assert.equal(settings.adresse, "Espagne");
+  assert.equal(settings.adresse, "Allemagne");
   assert.equal(settings.baseline, "Nous finançons vos projets et préparons votre avenir.");
   assert.equal(settings.horaires, "Du lundi au vendredi, de 8 h à 18 h");
 });
@@ -120,4 +120,11 @@ test("les données de paiement restent réservées à l’administration", async
     assert.equal(key in visible, false);
   }
   assert.equal((await store.getSettings()).iban, "TEST");
+});
+
+test("les anciennes valeurs espagnoles du site sont remplacées sans écraser une adresse précise", async () => {
+  for (const adresse of ["Espagne", "España", "Spanien", "Spain", "Berlin, Allemagne"]) {
+    const store = loadStore({ stored: { adresse } });
+    assert.equal((await store.getSettings()).adresse, adresse.startsWith("Berlin") ? adresse : "Allemagne");
+  }
 });

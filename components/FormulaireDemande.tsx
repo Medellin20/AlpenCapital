@@ -45,7 +45,7 @@ export default function FormulaireDemande({
     typePret: TYPES_PRET[0],
     montant: params.get("montant") ?? "20000",
     duree: params.get("duree") ?? "48",
-    pays: tr("Espagne"),
+    pays: tr("Allemagne"),
     ville: "",
     adresse: "",
     logement: LOGEMENTS[0],
