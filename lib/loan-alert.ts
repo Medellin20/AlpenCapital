@@ -41,7 +41,27 @@ Informations confidentielles réservées au personnel autorisé.
 
 Alpen Capital | Gestion des demandes`;
 
-  const body = JSON.stringify({ from, to: [to], subject: `Nouvelle demande de prêt · ${d.id}`, text });
+  return sendEmail(key, from, to, `Nouvelle demande de prêt · ${d.id}`, text, `loan/${d.id}`);
+}
+
+export async function sendLoanReceipt(d: Demande, tr: (message: string) => string) {
+  const { RESEND_API_KEY: key, RESEND_FROM_EMAIL: from } = process.env;
+  if (!key || !from) {
+    console.error("Resend: configuration incomplète pour l’accusé de réception", d.id);
+    return;
+  }
+  const subject = tr("Votre demande de prêt a bien été reçue");
+  const text = [
+    subject,
+    tr("Nous vous remercions de votre confiance. Notre équipe examinera votre dossier avec attention et vous informera par e-mail de la suite donnée à votre demande."),
+    `${tr("Référence de votre demande")} : ${d.id}`,
+    "Alpen Capital",
+  ].join("\n\n");
+  return sendEmail(key, from, d.email, subject, text, `receipt/${d.id}`);
+}
+
+async function sendEmail(key: string, from: string, to: string, subject: string, text: string, deliveryId: string) {
+  const body = JSON.stringify({ from, to: [to], subject, text });
   for (let attempt = 0; attempt < 3; attempt++) {
     let status = 0;
     try {
@@ -51,7 +71,7 @@ Alpen Capital | Gestion des demandes`;
         headers: {
           Authorization: `Bearer ${key}`,
           "Content-Type": "application/json",
-          "Idempotency-Key": `loan/${d.id}`,
+          "Idempotency-Key": deliveryId,
         },
         body,
         signal: AbortSignal.timeout(3000),
@@ -65,7 +85,7 @@ Alpen Capital | Gestion des demandes`;
       // Never log request headers, response bodies or applicant details.
     }
     if (attempt === 2 || (status && status < 500 && ![408, 409, 429].includes(status))) {
-      console.error("Resend: envoi non confirmé", d.id, status || "réseau");
+      console.error("Resend: envoi non confirmé", deliveryId, status || "réseau");
       return;
     }
     await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));

@@ -21,7 +21,8 @@ function loadRoute() {
     exports: {},
     console,
     require(name) {
-      if (name === "@/lib/loan-alert") return { notifyLoan: async () => {} };
+      if (name === "@/lib/language") return { tr: text => text };
+      if (name === "@/lib/loan-alert") return { sendLoanReceipt: async () => true, notifyLoan: async () => {} };
       if (name === "next/server") {
         return { NextResponse: { json: (body, init) => ({ body, init }) } };
       }
@@ -67,7 +68,8 @@ function request(telephone) {
 
 test("l'inscription accepte et conserve des numéros de différents formats", async () => {
   for (const telephone of ["+33 6 12 34 56 78", "0044 (0)20-1234-5678", "06.12.34.56.78"]) {
-    const route = loadRoute();
+    const receipts = [];
+  const route = loadRoute();
     const response = await route.POST(request(telephone));
 
     assert.equal(response.init.status, 201);
@@ -76,6 +78,7 @@ test("l'inscription accepte et conserve des numéros de différents formats", as
 });
 
 test("l'inscription refuse seulement un numéro vide", async () => {
+  const receipts = [];
   const route = loadRoute();
   const response = await route.POST(request("   "));
 

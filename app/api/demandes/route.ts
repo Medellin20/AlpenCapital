@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { notifyLoan } from "@/lib/loan-alert";
+import { tr } from "@/lib/language";
+import { notifyLoan, sendLoanReceipt } from "@/lib/loan-alert";
 import { cookies } from "next/headers";
 import { createDemande, listDemandes } from "@/lib/store";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
@@ -27,12 +28,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const email = texte(body.email, 160);
+  const email = typeof body.email === "string" ? body.email.trim() : "";
   const nom = texte(body.nom, 80);
   const telephone = texte(body.telephone, 40);
   const montant = nombre(body.montant);
 
-  if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!nom || email.length > 160 || !/^[^\s@,;<>:]+@[^\s@,;<>:]+\.[^\s@,;<>:]+$/.test(email)) {
     return NextResponse.json(
       { error: "Veuillez saisir un nom et un email valide." },
       { status: 400 }
@@ -77,7 +78,15 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({ id }, { status: 201 });
     if (created) {
       try {
-        const accepted = await notifyLoan(created);
+        const [admin, receipt] = await Promise.allSettled([
+          notifyLoan(created),
+          sendLoanReceipt(created, tr),
+        ]);
+        const accepted = admin.status === "fulfilled" && admin.value;
+        if (admin.status === "rejected") console.error("Resend: erreur notification admin", id);
+        if (receipt.status === "rejected" || !receipt.value) {
+          console.error("Resend: accusé de réception non confirmé", id);
+        }
         // Only a signed-in administrator can inspect provider acceptance.
         const token = cookies().get(SESSION_COOKIE)?.value;
         if (token && await verifySessionToken(token)) {

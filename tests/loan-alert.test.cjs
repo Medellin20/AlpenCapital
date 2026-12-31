@@ -36,11 +36,13 @@ test("un seul enregistrement et un seul avis pour deux dépôts simultanés", as
     },
   });
   const alerts = [];
+  const receipts = [];
   const route = load("app/api/demandes/route.ts", {
     require(name) {
       if (name === "@/lib/store") return store;
       if (name === "@/lib/auth") return {};
-      if (name === "@/lib/loan-alert") return { notifyLoan: async d => {
+      if (name === "@/lib/language") return { tr: text => text };
+      if (name === "@/lib/loan-alert") return { sendLoanReceipt: async d => { receipts.push(d.email); return true; }, notifyLoan: async d => {
         alerts.push(rows.has(d.id));
         throw new Error("offline");
       }};
@@ -53,6 +55,7 @@ test("un seul enregistrement et un seul avis pour deux dépôts simultanés", as
   assert.deepEqual(await responses[0].json(), await responses[1].json());
   assert.equal(rows.size, 1);
   assert.deepEqual(alerts, [true]);
+  assert.deepEqual(receipts, [data.email]);
 });
 
 test("Resend réutilise le même message et la même clé après erreur temporaire", async () => {
@@ -74,4 +77,25 @@ test("Resend réutilise le même message et la même clé après erreur temporai
   assert.deepEqual(to, ["to@example.org"]);
   for (const value of ["Ana", "Prueba", data.email, data.telephone, "12 345", "24 mois", "11:30", "https://example.org/admin?solicitud=DEM-TEST"]) assert.ok(text.includes(value), value);
   assert.doesNotMatch(text, /7777|Dirección privada/);
+});
+
+test("accusé localisé envoyé uniquement au client avec la référence, sans données internes", async () => {
+  const sent = [];
+  const { sendLoanReceipt } = load("lib/loan-alert.ts", {
+    process: { env: { RESEND_API_KEY: "mock", RESEND_FROM_EMAIL: "from@example.org" } },
+    fetch: async (_, options) => {
+      sent.push(options);
+      return { ok: true, json: async () => ({ id: "mock-receipt" }) };
+    },
+  });
+  const de = require("../lib/locales/de.json");
+  assert.equal(await sendLoanReceipt({ ...data, id: "DEM-TEST" }, key => de[key]), true);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].headers["Idempotency-Key"], "receipt/DEM-TEST");
+  const { to, subject, text } = JSON.parse(sent[0].body);
+  assert.deepEqual(to, [data.email]);
+  assert.equal(subject, "Ihr Kreditantrag ist eingegangen");
+  assert.match(text, /DEM-TEST/);
+  assert.match(text, /E-Mail/);
+  assert.doesNotMatch(text, /admin|7777|Prueba|12345|undefined/);
 });
