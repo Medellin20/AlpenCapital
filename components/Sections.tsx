@@ -1,6 +1,7 @@
 "use client";
 import { useTranslate } from "@/components/Language";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -11,8 +12,6 @@ import {
   ChevronDown,
   FileCheck2,
   Gauge,
-  Pause,
-  Play,
   ShieldCheck,
   Star,
 } from "lucide-react";
@@ -42,43 +41,48 @@ export function Hero({ settings }: { settings: PublicSettings }) {
 
   return (
     <section className="border-b border-line">
-      <div className="hero-surface relative overflow-hidden">
+      <div className="hero-surface">
+        <div className="hero-photo">
+          <Image src="/pret-en-ligne.png" alt="" fill priority sizes="100vw" />
+        </div>
+        <div className="container-page relative">
+          <motion.div className="hero-copy" variants={container} initial={reduce ? false : "hidden"} animate="show">
+            <motion.p
+              variants={item}
+              className="hero-label"
+            >
+              {tr("Première réponse le jour même")}
+            </motion.p>
 
-      <div className="container-page relative grid gap-10 py-10 sm:py-14 lg:grid-cols-[1.14fr_1fr] lg:items-start lg:gap-16">
-        <motion.div className="hero-copy" variants={container} initial={reduce ? false : "hidden"} animate="show">
-          <motion.p
-            variants={item}
-            className="hero-label"
-          >
-            {tr("Première réponse le jour même")}
-          </motion.p>
+            <motion.h1
+              variants={item}
+              className="hero-title"
+            >
+              {tr(settings.baseline)}
+            </motion.h1>
 
-          <motion.h1
-            variants={item}
-            className="hero-title"
-          >
-            {tr(settings.baseline)}
-          </motion.h1>
+            <motion.p
+              variants={item}
+              className="mt-5 max-w-[49ch] text-base leading-relaxed text-white/90"
+            >
+              {settings.societe} {tr("compare les offres de ses partenaires. Avant de faire votre demande, vous connaissez la mensualité, le coût total et la durée du prêt.")}
+            </motion.p>
 
-          <motion.p
-            variants={item}
-            className="mt-5 max-w-[49ch] text-base leading-relaxed text-ink/75"
-          >
-            {settings.societe} {tr("compare les offres de ses partenaires. Avant de faire votre demande, vous connaissez la mensualité, le coût total et la durée du prêt.")}
-          </motion.p>
+            <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">
+              <Link href="/demande" className="btn-accent">
+                {tr("Demander un prêt")}
+                <ArrowRight size={17} />
+              </Link>
+              <Link href="#solutions" className="btn-ghost">
+                {tr("Voir les options")} <ChevronDown size={16} />
+              </Link>
+            </motion.div>
 
-          <motion.div variants={item} className="mt-7 flex flex-wrap gap-3">
-            <Link href="/demande" className="btn-primary">
-              {tr("Demander un prêt")}
-              <ArrowRight size={17} />
-            </Link>
-            <Link href="#solutions" className="btn-ghost">
-              {tr("Voir les options")} <ChevronDown size={16} />
-            </Link>
           </motion.div>
+        </div>
+      </div>
 
-        </motion.div>
-
+      <div className="container-page relative -mt-5 lg:-mt-10">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 32, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -86,7 +90,6 @@ export function Hero({ settings }: { settings: PublicSettings }) {
         >
           <Simulateur settings={settings} />
         </motion.div>
-      </div>
       </div>
           <ul
             className="container-page grid grid-cols-3 divide-x divide-line py-7 sm:py-9"
@@ -262,7 +265,6 @@ export function Solutions() {
 
 export function Temoignages() {
   const tr = useTranslate();
-  const [paused, setPaused] = useState(false);
   const liste = [...TEMOIGNAGES, ...TEMOIGNAGES];
 
   return (
@@ -273,27 +275,17 @@ export function Temoignages() {
           <h2 className="mt-3 text-[32px] font-bold leading-[1.1] sm:text-[40px]">
             {tr("Avis de nos clients")}
           </h2>
-          <button
-            type="button"
-            onClick={() => setPaused((value) => !value)}
-            aria-controls="kundenstimmen"
-            className="btn-ghost mt-5 motion-reduce:hidden"
-          >
-            {paused ? <Play size={16} aria-hidden /> : <Pause size={16} aria-hidden />}
-            {paused ? tr("Reprendre") : tr("Pause")}
-          </button>
         </Reveal>
       </div>
 
       <div
         id="kundenstimmen"
-        className="group relative mt-8 flex overflow-hidden motion-reduce:overflow-x-auto"
+        className="relative mt-8 flex overflow-hidden motion-reduce:overflow-x-auto"
         role="region"
         aria-label={tr("Avis clients")}
       >
         <div
-          className="flex shrink-0 animate-marquee gap-5 pr-5 group-hover:[animation-play-state:paused] motion-reduce:animate-none"
-          style={paused ? { animationPlayState: "paused" } : undefined}
+          className="flex shrink-0 animate-marquee gap-5 pr-5 motion-reduce:animate-none"
         >
           {liste.map((t, i) => (
             <figure

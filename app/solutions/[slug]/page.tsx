@@ -100,7 +100,7 @@ export default async function SolutionPage({
                 {tr("Comment faire une demande de financement")}
               </h2>
             </Reveal>
-            <ol className="mt-10 grid gap-5 md:grid-cols-4">
+            <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {ETAPES.map((e, i) => (
                 <Reveal key={tr(e.titre)} delay={i * 0.08}>
                   <li className="h-full rounded-card border border-line bg-paper p-6">
@@ -118,7 +118,7 @@ export default async function SolutionPage({
           </div>
         </section>
 
-        <section className="container-page py-16">
+        <section className="container-page py-16 hyphens-auto [overflow-wrap:anywhere]">
           <Reveal>
             <h2 className="text-[24px] font-bold">{tr("Autres options de financement")}</h2>
           </Reveal>

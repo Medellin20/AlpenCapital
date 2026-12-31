@@ -56,56 +56,108 @@
   }
 
   .hero-surface {
-    background: url("/alpes.svg") center bottom / 100% 260px no-repeat,
-      radial-gradient(ellipse at 65% 80%, #fff0dc, transparent 55%),
-      linear-gradient(130deg, #f6f9ff, #edf2ff);
+    position: relative;
+    background: #031333;
+    color: white;
+  }
+
+  .hero-photo, .hero-photo::after {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-photo img {
+    object-fit: cover;
+    object-position: right 55%;
+  }
+
+  .hero-photo::after {
+    content: "";
+    background: linear-gradient(90deg, #031333 0%, #031333db 32%, transparent 61%);
   }
 
   .hero-copy {
-    padding: 1.35rem 0 12rem;
+    max-width: 48%;
+    padding: clamp(3rem, 5vw, 6rem) 0 clamp(6rem, 9vw, 10rem);
   }
 
   .hero-label {
-    @apply inline-flex items-center gap-2 text-sm font-semibold text-crimson;
+    @apply inline-flex items-center gap-3 text-sm font-semibold;
   }
 
   .hero-label::before {
     content: "";
-    @apply mx-1 h-2 w-2 rounded-full bg-[#e76a2f] ring-4 ring-orange-100;
+    @apply mx-1 h-2 w-2 shrink-0 rounded-full bg-amber ring-4 ring-white/15;
   }
 
   .hero-title {
-    @apply mt-5 text-balance font-bold text-crimson;
-    font-size: clamp(2.4rem, 4.25vw, 4rem);
+    @apply mt-5 text-balance font-bold;
+    font-size: clamp(2rem, 4.25vw, 4rem);
     line-height: 1.06;
-    letter-spacing: -.055em;
+    letter-spacing: -.045em;
     overflow-wrap: anywhere;
+  }
+
+  .hero-copy .btn-ghost {
+    @apply border-white/50 bg-white/10 text-white hover:bg-white/20;
+  }
+
+  .hero-copy a:focus-visible {
+    outline-color: white;
+  }
+
+  @media (min-width: 1024px) {
+    .calculator > :nth-child(2) {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem 3rem;
+      align-items: center;
+    }
+
+    .calculator > :nth-child(2) > * {
+      margin-top: 0;
+    }
+
+    .calculator .estimate-light {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+
+    .calculator button {
+      grid-column: 2;
+      grid-row: 3;
+    }
   }
 
   @media (max-width: 1023px) {
     .hero-surface {
-      background: linear-gradient(#f5f8ff, #fff4e9 50%, #eef2ff);
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .hero-photo {
+      position: relative;
+      height: min(73vw, 420px);
+      margin-top: -1rem;
+    }
+
+    .hero-photo::after {
+      background: linear-gradient(#031333, transparent 37%);
     }
 
     .hero-copy {
-      padding: 0 0 clamp(145px, 29vw, 220px);
-      position: relative;
+      max-width: 36rem;
+      margin-inline: auto;
+      padding: 2.5rem 0 1rem;
     }
 
-    .hero-copy::after {
-      content: "";
-      position: absolute;
-      inset: auto calc(50% - 50vw) -1rem;
-      height: clamp(150px, 32vw, 228px);
-      background: url("/alpes.svg") 24% bottom / 150% 100% no-repeat;
-    }
-
-    .hero-surface > div {
-      max-width: 680px;
+    .hero-title {
+      font-size: clamp(2rem, 8vw, 3rem);
     }
   }
 
   .eyebrow {
+    overflow-wrap: anywhere;
     @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-crimson-light;
   }
 
@@ -245,7 +297,16 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 639px) {
-  .hero-copy .btn-primary,
+  .eyebrow {
+    letter-spacing: .1em;
+  }
+
+  .editorial-heading {
+    font-size: clamp(1.8rem, 9vw, 2.375rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-copy .btn-accent,
   .hero-copy .btn-ghost {
     flex: 1 1 auto;
     font-size: 13px;
