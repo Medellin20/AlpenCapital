@@ -3,5 +3,5 @@ export function contactPhones(number: string) {
 }
 
 export function whatsappUrl(number: string) {
-  return `https://wa.me/${number.replace(/\D/g, "")}`;
+  return `https://wa.me/${number.replace(/\D/g, "")}?s=t`;
 }
