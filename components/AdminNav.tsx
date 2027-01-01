@@ -3,12 +3,11 @@
 import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ExternalLink, Inbox, LogOut, Settings2, Landmark } from "lucide-react";
+import { ExternalLink, Inbox, LogOut, Settings2 } from "lucide-react";
 
 const LIENS = [
   { href: "/admin", label: "Demandes", Icon: Inbox },
   { href: "/admin/contact", label: "Coordonnées", Icon: Settings2 },
-  { href: "/admin/paiement", label: "Paiement", Icon: Landmark },
 ];
 
 export default function AdminNav({ societe }: { societe: string }) {
