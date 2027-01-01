@@ -51,7 +51,7 @@ export default function TableauDemandes({
     return demandes.filter((d) => {
       if (filtre !== "toutes" && d.statut !== filtre) return false;
       if (!q) return true;
-      return [d.nom, d.prenom, d.email, d.telephone, d.id, d.ville]
+      return [d.nom, d.prenom, d.email, d.telephone, d.id, d.ville, d.lieuNaissance]
         .join(" ")
         .toLowerCase()
         .includes(q);
@@ -127,6 +127,8 @@ export default function TableauDemandes({
       "Courriel",
       "Ville",
       "Revenu mensuel",
+      "Date de naissance",
+      "Lieu de naissance",
     ];
     const lignes = visibles.map((d) =>
       [
@@ -142,8 +144,10 @@ export default function TableauDemandes({
         d.email,
         d.ville,
         d.revenuMensuel,
+        d.dateNaissance,
+        d.lieuNaissance,
       ]
-        .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+        .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
         .join(";")
     );
     const csv = "\uFEFF" + [entetes.join(";"), ...lignes].join("\n");
@@ -366,7 +370,7 @@ export default function TableauDemandes({
                 </section>
 
                 <Bloc titre="Projet">
-                  <Ligne k="Type de prêt" v={formatApplicationLabel(ouvert.typePret)} />
+                  {ouvert.typePret && <Ligne k="Type de prêt" v={formatApplicationLabel(ouvert.typePret)} />}
                   <Ligne
                     k="Montant"
                     v={formatMontant(ouvert.montant, settings.devise)}
@@ -381,18 +385,20 @@ export default function TableauDemandes({
                   />
                 </Bloc>
 
-                <Bloc titre="Situation économique">
-                  <Ligne k="Pays" v={formatApplicationLabel(ouvert.pays)} />
-                  <Ligne k="Ville" v={ouvert.ville} />
-                  {ouvert.adresse && <Ligne k="Adresse" v={ouvert.adresse} />}
-                  <Ligne k="Situation du logement" v={formatApplicationLabel(ouvert.logement)} />
-                  <Ligne k="Situation professionnelle" v={formatApplicationLabel(ouvert.situationPro)} />
-                  <Ligne
-                    k="Revenu mensuel"
-                    v={formatMontant(ouvert.revenuMensuel, settings.devise)}
-                  />
-                  <Ligne k="État civil" v={formatApplicationLabel(ouvert.situationFamiliale)} />
-                </Bloc>
+                {ouvert.revenuMensuel != null && (
+                  <Bloc titre="Situation économique">
+                    <Ligne k="Pays" v={formatApplicationLabel(ouvert.pays)} />
+                    <Ligne k="Ville" v={ouvert.ville ?? ""} />
+                    {ouvert.adresse && <Ligne k="Adresse" v={ouvert.adresse} />}
+                    <Ligne k="Situation du logement" v={formatApplicationLabel(ouvert.logement)} />
+                    <Ligne k="Situation professionnelle" v={formatApplicationLabel(ouvert.situationPro)} />
+                    <Ligne
+                      k="Revenu mensuel"
+                      v={formatMontant(ouvert.revenuMensuel, settings.devise)}
+                    />
+                    <Ligne k="État civil" v={formatApplicationLabel(ouvert.situationFamiliale)} />
+                  </Bloc>
+                )}
 
                 <Bloc titre="Coordonnées">
                   <Ligne k="Téléphone" v={ouvert.telephone} />
@@ -400,6 +406,7 @@ export default function TableauDemandes({
                   {ouvert.dateNaissance && (
                     <Ligne k="Date de naissance" v={ouvert.dateNaissance.split("-").reverse().join(".")} />
                   )}
+                  {ouvert.lieuNaissance && <Ligne k="Lieu de naissance" v={ouvert.lieuNaissance} />}
                   {ouvert.nationalite && (
                     <Ligne k="Nationalité" v={ouvert.nationalite} />
                   )}

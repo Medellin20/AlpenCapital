@@ -12,28 +12,29 @@ export interface Demande {
   note: string;
 
   // Projet
-  typePret: string;
+  typePret?: string;
   montant: number;
   duree: number;
 
   // Situation
-  pays: string;
-  ville: string;
-  adresse: string;
-  logement: string;
-  situationPro: string;
-  revenuMensuel: number;
-  situationFamiliale: string;
+  pays?: string;
+  ville?: string;
+  adresse?: string;
+  logement?: string;
+  situationPro?: string;
+  revenuMensuel?: number;
+  situationFamiliale?: string;
 
   // Identité
-  civilite: string;
+  civilite?: string;
   nom: string;
   prenom: string;
   dateNaissance: string;
-  nationalite: string;
+  lieuNaissance?: string;
+  nationalite?: string;
   telephone: string;
   email: string;
-  message: string;
+  message?: string;
 }
 
 export interface Settings {

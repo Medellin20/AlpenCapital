@@ -117,7 +117,7 @@ export default async function ContactPage() {
                   {tr("Voulez-vous faire une demande de financement maintenant ?")}
                 </h2>
                 <p className="mt-2 max-w-[48ch] text-[14.5px] text-ivory/70">
-                  {tr("Remplissez le formulaire en trois étapes. Vous recevrez une réponse par e-mail après l’étude de votre dossier.")}
+                  {tr("Vous recevrez une réponse par e-mail après l’étude de votre dossier.")}
                 </p>
               </div>
               <Link href="/demande" className="btn-accent shrink-0">

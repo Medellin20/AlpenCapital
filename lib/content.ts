@@ -150,7 +150,7 @@ const LEGACY_APPLICATION_LABELS = new Map<string, string>([
   ["Grèce", "Grèce"],
 ]);
 
-export function formatApplicationLabel(value: string) {
+export function formatApplicationLabel(value = "") {
   return LEGACY_APPLICATION_LABELS.get(value) ?? value;
 }
 
@@ -281,7 +281,7 @@ export const FAQ = [
   {
     question: "Que se passe-t-il après l’envoi ?",
     reponse:
-      "Remplissez le formulaire en trois étapes. Vous recevrez une réponse par e-mail après l’étude de votre dossier.",
+      "Vous recevrez une réponse par e-mail après l’étude de votre dossier.",
   },
   {
     question: "À quelles exigences dois-je répondre ?",

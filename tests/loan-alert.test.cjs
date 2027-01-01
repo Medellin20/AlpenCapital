@@ -14,6 +14,7 @@ function load(file, mocks) {
 
 const data = {
   nom: "Prueba", prenom: "Ana", email: "ana@example.org", telephone: "+34000000000",
+  dateNaissance: "1990-04-20", lieuNaissance: "Madrid",
   montant: 12345, duree: 24, revenuMensuel: 7777, adresse: "Dirección privada",
 };
 

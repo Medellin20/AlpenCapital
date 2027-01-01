@@ -1,7 +1,7 @@
 import { tr } from "@/lib/language";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ShieldCheck, Clock, FileText } from "lucide-react";
+import { ShieldCheck, Clock } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FormulaireDemande from "@/components/FormulaireDemande";
@@ -13,13 +13,12 @@ export function generateMetadata(): Metadata {
   return {
     title: tr("Demander un prêt"),
     description:
-      tr("Remplissez le formulaire en trois étapes. Vous recevrez une réponse par e-mail après l’étude de votre dossier."),
+      tr("Vous recevrez une réponse par e-mail après l’étude de votre dossier."),
   };
 }
 
 const REPERES = [
   { Icon: Clock, texte: "Environ 5 minutes" },
-  { Icon: FileText, texte: "3 documents" },
   { Icon: ShieldCheck, texte: "Données chiffrées" },
 ];
 
@@ -40,7 +39,7 @@ export default async function DemandePage() {
                   {tr("Envoyez votre demande en ligne.")}
                 </h1>
                 <p className="mt-5 text-[16px] leading-relaxed text-ink/65">
-                  {tr("Remplissez le formulaire en trois étapes. Vous recevrez une réponse par e-mail après l’étude de votre dossier.")}
+                  {tr("Vous recevrez une réponse par e-mail après l’étude de votre dossier.")}
                 </p>
               </div>
 

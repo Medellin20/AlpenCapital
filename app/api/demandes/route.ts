@@ -32,6 +32,11 @@ export async function POST(request: NextRequest) {
   const nom = texte(body.nom, 80);
   const telephone = texte(body.telephone, 40);
   const montant = nombre(body.montant);
+  const duree = nombre(body.duree);
+  const prenom = texte(body.prenom, 80);
+  const lieuNaissance = texte(body.lieuNaissance, 120);
+  const dateNaissance = texte(body.dateNaissance);
+  const birth = new Date(dateNaissance);
 
   if (!nom || email.length > 160 || !/^[^\s@,;<>:]+@[^\s@,;<>:]+\.[^\s@,;<>:]+$/.test(email)) {
     return NextResponse.json(
@@ -52,27 +57,19 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!prenom || !lieuNaissance || !Number.isSafeInteger(duree) || !duree ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(dateNaissance) || !Number.isFinite(birth.getTime()) ||
+      birth.toISOString().slice(0, 10) !== dateNaissance || birth.getTime() > Date.now()) {
+    return NextResponse.json(
+      { error: tr("Remplissez tous les champs marqués d'un astérisque.") },
+      { status: 400 }
+    );
+  }
+
   try {
     const submission = request.headers.get("Idempotency-Key");
     const { id, created } = await createDemande({
-      typePret: texte(body.typePret, 60),
-      montant,
-      duree: nombre(body.duree) || 12,
-      pays: texte(body.pays, 80),
-      ville: texte(body.ville, 80),
-      adresse: texte(body.adresse, 200),
-      logement: texte(body.logement, 40),
-      situationPro: texte(body.situationPro, 60),
-      revenuMensuel: nombre(body.revenuMensuel),
-      situationFamiliale: texte(body.situationFamiliale, 40),
-      civilite: texte(body.civilite, 20),
-      nom,
-      prenom: texte(body.prenom, 80),
-      dateNaissance: texte(body.dateNaissance, 20),
-      nationalite: texte(body.nationalite, 60),
-      telephone,
-      email,
-      message: texte(body.message, 2000),
+      nom, prenom, dateNaissance, lieuNaissance, montant, duree, email, telephone,
     }, submission && /^[a-zA-Z0-9_-]{16,128}$/.test(submission) ? submission : undefined);
 
     const response = NextResponse.json({ id }, { status: 201 });
