@@ -56,54 +56,56 @@
   }
 
   .hero-surface {
-    position: relative;
-    background: #031333;
-    color: white;
+    background: radial-gradient(ellipse at top right, #ffede0, transparent 56%),
+      linear-gradient(150deg, #fff, #eef2ff);
   }
 
-  .hero-photo, .hero-photo::after {
-    position: absolute;
-    inset: 0;
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 5vw, 5rem) 7rem;
+  }
+
+  .hero-photo {
+    position: relative;
+    aspect-ratio: 1.12;
+    border-radius: 6rem 1.75rem 6rem 1.75rem;
+    box-shadow: 12px -12px 0 #ffceb1;
   }
 
   .hero-photo img {
+    border-radius: inherit;
     object-fit: cover;
-    object-position: right 55%;
-  }
-
-  .hero-photo::after {
-    content: "";
-    background: linear-gradient(90deg, #031333 0%, #031333db 32%, transparent 61%);
-  }
-
-  .hero-copy {
-    max-width: 48%;
-    padding: clamp(3rem, 5vw, 6rem) 0 clamp(6rem, 9vw, 10rem);
+    object-position: right center;
   }
 
   .hero-label {
-    @apply inline-flex items-center gap-3 text-sm font-semibold;
-  }
-
-  .hero-label::before {
-    content: "";
-    @apply mx-1 h-2 w-2 shrink-0 rounded-full bg-amber ring-4 ring-white/15;
+    @apply absolute flex items-center gap-3 rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-crimson shadow-lift;
+    left: -2rem;
+    bottom: 1.5rem;
+    max-width: 94%;
+    overflow-wrap: anywhere;
   }
 
   .hero-title {
-    @apply mt-5 text-balance font-bold;
-    font-size: clamp(2rem, 4.25vw, 4rem);
-    line-height: 1.06;
-    letter-spacing: -.045em;
+    @apply text-balance font-bold text-crimson-deep;
+    font-size: clamp(2rem, 4vw, 3.65rem);
+    line-height: 1.07;
+    letter-spacing: -.05em;
     overflow-wrap: anywhere;
   }
 
   .hero-copy .btn-ghost {
-    @apply border-white/50 bg-white/10 text-white hover:bg-white/20;
+    @apply border-crimson/25 bg-transparent hover:bg-white;
   }
 
-  .hero-copy a:focus-visible {
-    outline-color: white;
+  @media (min-width: 1024px) and (max-width: 1150px) {
+    .hero-copy a {
+      padding-inline: 1rem;
+      font-size: .8125rem;
+    }
   }
 
   @media (min-width: 1024px) {
@@ -130,29 +132,28 @@
   }
 
   @media (max-width: 1023px) {
-    .hero-surface {
-      display: flex;
-      flex-direction: column-reverse;
+    .hero-layout {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 680px;
+      gap: 2.5rem;
+      padding-block: 2.25rem 6rem;
     }
 
     .hero-photo {
-      position: relative;
-      height: min(73vw, 420px);
-      margin-top: -1rem;
+      aspect-ratio: 1.42;
+      border-radius: 3.5rem 1.25rem;
+      box-shadow: 7px -7px 0 #ffceb1;
     }
 
-    .hero-photo::after {
-      background: linear-gradient(#031333, transparent 37%);
-    }
-
-    .hero-copy {
-      max-width: 36rem;
-      margin-inline: auto;
-      padding: 2.5rem 0 1rem;
+    .hero-label {
+      left: .75rem;
+      bottom: -1rem;
+      padding: .75rem 1rem;
+      font-size: .8125rem;
     }
 
     .hero-title {
-      font-size: clamp(2rem, 8vw, 3rem);
+      font-size: clamp(2rem, 8.7vw, 3rem);
     }
   }
 
@@ -272,7 +273,7 @@ input[type="range"]::-moz-range-thumb {
 
 .calculator {
   box-shadow: 0 18px 64px -16px #1a285d38;
-  border-color: #ffffff;
+  border-color: #e1e5f1;
 }
 
 .calculator output {

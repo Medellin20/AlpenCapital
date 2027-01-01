@@ -12,6 +12,14 @@ const openSans = Open_Sans({
 });
 
 export function generateMetadata(): Metadata {
+  const shareImage = {
+    url: "/pret-en-ligne.png",
+    width: 1672,
+    height: 941,
+    type: "image/png",
+    alt: `Alpen Capital · ${tr("Votre demande de prêt")}`,
+  };
+  const shareDescription = tr("Calculez votre échéance et demandez un financement en ligne.");
   const metadata: Metadata = {
     title: {
       default: "Alpen Capital",
@@ -21,18 +29,17 @@ export function generateMetadata(): Metadata {
       tr("Calculez votre échéance et demandez un financement en ligne. Alpen Capital propose des services d'intermédiation pour les prêts personnels, professionnels et hypothécaires."),
     openGraph: {
       title: "Alpen Capital",
-      description:
-        tr("Calculez votre échéance et demandez un financement en ligne."),
+      description: shareDescription,
       siteName: "Alpen Capital",
-      images: [{
-        url: "/alpen-capital-credit.jpg",
-        width: 800,
-        height: 800,
-        type: "image/jpeg",
-        alt: tr("Symbole de pourcentage, pièces de monnaie et calculatrice sur un contrat de prêt"),
-      }],
+      images: [shareImage],
       locale: new Intl.Locale(language().locale).maximize().baseName.split("-").filter(part => part.length === 2).join("_"),
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Alpen Capital",
+      description: shareDescription,
+      images: [shareImage],
     },
   };
 

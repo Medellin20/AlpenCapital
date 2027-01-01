@@ -42,18 +42,8 @@ export function Hero({ settings }: { settings: PublicSettings }) {
   return (
     <section className="border-b border-line">
       <div className="hero-surface">
-        <div className="hero-photo">
-          <Image src="/pret-en-ligne.png" alt="" fill priority sizes="100vw" />
-        </div>
-        <div className="container-page relative">
+        <div className="container-page hero-layout">
           <motion.div className="hero-copy" variants={container} initial={reduce ? false : "hidden"} animate="show">
-            <motion.p
-              variants={item}
-              className="hero-label"
-            >
-              {tr("Première réponse le jour même")}
-            </motion.p>
-
             <motion.h1
               variants={item}
               className="hero-title"
@@ -63,7 +53,7 @@ export function Hero({ settings }: { settings: PublicSettings }) {
 
             <motion.p
               variants={item}
-              className="mt-5 max-w-[49ch] text-base leading-relaxed text-white/90"
+              className="mt-5 max-w-[49ch] text-base leading-relaxed text-ink/75"
             >
               {settings.societe} {tr("compare les offres de ses partenaires. Avant de faire votre demande, vous connaissez la mensualité, le coût total et la durée du prêt.")}
             </motion.p>
@@ -79,10 +69,17 @@ export function Hero({ settings }: { settings: PublicSettings }) {
             </motion.div>
 
           </motion.div>
+          <div className="hero-photo">
+            <Image src="/pret-en-ligne.png" alt="" fill priority sizes="(min-width: 1024px) 52vw, 100vw" />
+            <p className="hero-label">
+              <Clock3 size={22} aria-hidden className="shrink-0 text-[#bd4c18]" />
+              {tr("Première réponse le jour même")}
+            </p>
+          </div>
         </div>
       </div>
 
-      <div className="container-page relative -mt-5 lg:-mt-10">
+      <div className="container-page relative -mt-10">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 32, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
